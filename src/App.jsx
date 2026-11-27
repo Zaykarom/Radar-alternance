@@ -4,7 +4,6 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 
 maplibregl.setWorkerUrl(workerUrl)
-
 function App() {
   const maDiv = useRef(null)                      
   useEffect(() => {
