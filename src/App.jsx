@@ -32,7 +32,7 @@ function creerBulle(recruteur) {
 
   const coords = recruteur.workplace.location.geopoint.coordinates
   const lng = coords[0]
-  const lat = coords[1]
+        const lat = coords[1]
 
   const itineraire = document.createElement('a')
   itineraire.href = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
@@ -51,6 +51,21 @@ function App() {
 
   const [categorie, setCategorie] = useState(CATEGORIES[0])
   const [position, setPosition] = useState(null)
+  const [ville, setVille] = useState('')
+
+  function chercherVille() {
+    fetch(`https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(ville)}&fields=centre&boost=population&limit=1`)
+      .then((reponse) => reponse.json())
+      .then((communes) => {
+        if (communes.length === 0) return
+
+        const coords = communes[0].centre.coordinates
+        const lng = coords[0]
+        const lat = coords[1]
+
+        setPosition({ lat: lat, lng: lng })
+      })
+  }
 
   useEffect(() => {
     carteRef.current = new maplibregl.Map({
@@ -106,6 +121,11 @@ function App() {
         {CATEGORIES.map((c) => (
           <button key={c.nom} onClick={() => setCategorie(c)}>{c.nom}</button>
         ))}
+      </div>
+
+      <div>
+        <input placeholder="Ta ville (ex : Lyon)" value={ville} onChange={(e) => setVille(e.target.value)} />
+        <button onClick={chercherVille}>Chercher</button>
       </div>
 
       <div ref={maDiv} style={{ height: '500px' }}></div>
