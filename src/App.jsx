@@ -24,8 +24,25 @@ function App() {
         if (!actif) return
 
         donnees.recruiters.forEach((recruteur) => {
+          const contenu = document.createElement('div')
+
+          const nom = document.createElement('strong')
+          nom.textContent = recruteur.workplace.name
+          contenu.appendChild(nom)
+
+          const adresse = document.createElement('p')
+          adresse.textContent = recruteur.workplace.location.address
+          contenu.appendChild(adresse)
+
+          const lien = document.createElement('a')
+          lien.href = recruteur.apply.url
+          lien.target = '_blank'
+          lien.rel = 'noopener noreferrer'
+          lien.textContent = 'Voir la fiche'
+          contenu.appendChild(lien)
+
           const bulle = new maplibregl.Popup()
-          bulle.setText(recruteur.workplace.name)
+          bulle.setDOMContent(contenu)
 
           new maplibregl.Marker()
             .setLngLat(recruteur.workplace.location.geopoint.coordinates)
