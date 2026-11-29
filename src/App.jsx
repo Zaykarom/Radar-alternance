@@ -80,7 +80,10 @@ function App() {
 
   useEffect(() => {
     navigator.geolocation.getCurrentPosition((pos) => {
-      setPosition({ lat: pos.coords.latitude, lng: pos.coords.longitude })
+      setPosition((actuelle) => {
+        if (actuelle !== null) return actuelle
+        return { lat: pos.coords.latitude, lng: pos.coords.longitude }
+      })
     })
   }, [])
 
