@@ -41,6 +41,19 @@ function App() {
           lien.textContent = 'Voir la fiche'
           contenu.appendChild(lien)
 
+          const coords = recruteur.workplace.location.geopoint.coordinates
+
+          const lng = coords[0]
+          const lat = coords[1]
+
+          const itineraire = document.createElement('a')
+          itineraire.href = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
+          itineraire.target = '_blank'
+          itineraire.rel = 'noopener noreferrer'
+          itineraire.textContent = 'Y aller'
+          itineraire.style.marginLeft = '12px'
+          contenu.appendChild(itineraire)
+
           const bulle = new maplibregl.Popup()
           bulle.setDOMContent(contenu)
 
