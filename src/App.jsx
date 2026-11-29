@@ -24,8 +24,12 @@ function App() {
         if (!actif) return
 
         donnees.recruiters.forEach((recruteur) => {
+          const bulle = new maplibregl.Popup()
+          bulle.setText(recruteur.workplace.name)
+
           new maplibregl.Marker()
             .setLngLat(recruteur.workplace.location.geopoint.coordinates)
+            .setPopup(bulle)
             .addTo(carte)
         })
       })
