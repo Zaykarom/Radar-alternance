@@ -45,6 +45,13 @@ function creerBulle(recruteur) {
   return contenu
 }
 
+// Renvoie le niveau de zoom adapté au rayon (en km) : plus le rayon est grand,
+// plus on dézoome pour tout voir.  5 -> 12,  10 -> 11,  20 -> 10,  50 -> 9
+function zoomPourRayon(rayon) {
+  const zoom = { 5: 12, 10: 11, 20: 10, 50: 9 }
+  return zoom[rayon]
+}
+
 function App() {
   const maDiv = useRef(null)
   const carteRef = useRef(null)
@@ -91,7 +98,7 @@ function App() {
   useEffect(() => {
     if (position == null) return
 
-    carteRef.current.flyTo({ center: [position.lng, position.lat], zoom: 12 })
+    carteRef.current.flyTo({ center: [position.lng, position.lat], zoom: zoomPourRayon(rayon)})
 
     let actif = true
     const marqueurs = []
