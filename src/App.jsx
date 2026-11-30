@@ -52,6 +52,7 @@ function App() {
   const [categorie, setCategorie] = useState(CATEGORIES[0])
   const [position, setPosition] = useState(null)
   const [ville, setVille] = useState('')
+  const [rayon, setRayon] = useState(10)
 
   function chercherVille() {
     fetch(`https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(ville)}&fields=centre&boost=population&limit=1`)
@@ -95,7 +96,7 @@ function App() {
     let actif = true
     const marqueurs = []
 
-    fetch(`/api/lba/search?latitude=${position.lat}&longitude=${position.lng}&radius=10&romes=${categorie.romes}`)
+    fetch(`/api/lba/search?latitude=${position.lat}&longitude=${position.lng}&radius=${rayon}&romes=${categorie.romes}`)
       .then((reponse) => reponse.json())
       .then((donnees) => {
         if (!actif) return
@@ -114,7 +115,7 @@ function App() {
       actif = false
       marqueurs.forEach((m) => m.remove())
     }
-  }, [categorie, position])
+  }, [categorie, position, rayon])
 
   return (
     <div>
@@ -129,6 +130,13 @@ function App() {
       <div>
         <input placeholder="Ta ville (ex : Lyon)" value={ville} onChange={(e) => setVille(e.target.value)} />
         <button onClick={chercherVille}>Chercher</button>
+
+        <select value={rayon} onChange={(e) => setRayon(Number(e.target.value))}>
+          <option value={5}>5 km</option>
+          <option value={10}>10 km</option>
+          <option value={20}>20 km</option>
+          <option value={50}>50 km</option>
+        </select>
       </div>
 
       <div ref={maDiv} style={{ height: '500px' }}></div>
